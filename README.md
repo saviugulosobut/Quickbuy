@@ -1,6 +1,6 @@
 <!-- coderabbit-ai-generated:v1 -->
 
-<!-- coderabbit-ai-generated-section:v1:2eba1ba53af39b99b1245e88de9ed9d93b82af32fd0af1f503d21d76a0145d41 -->
+<!-- coderabbit-ai-generated-section:v1:6c80e3983568686fcd06b3be2a95764eea3dddf51b937082b44fda57fb1035f1 -->
 
 # Donut Quick Buy Ultimate · Fabric 1.18.2
 
@@ -9,7 +9,7 @@ Loja e economia em português para Minecraft Java. O servidor calcula os preços
 ## Instalar e jogar
 
 1. Use **Minecraft Java 1.18.2**, **Java 17**, **Fabric Loader 0.16.10** e a distribuição completa do **Fabric API 0.76.0+1.18.2**.
-2. Coloque `donut-quickbuy-1.2.0+1.18.2.jar` e o Fabric API em `mods/` da instância. Ao atualizar, remova o JAR anterior do Quick Buy. Em multiplayer, instale os mesmos arquivos no servidor e nos clientes. Em singleplayer, basta a instância local. Os arquivos de fontes e testes não são mods para instalar.
+2. Coloque `donut-quickbuy-1.3.0+1.18.2.jar` e o Fabric API em `mods/` da instância. Ao atualizar, remova o JAR anterior do Quick Buy. Em multiplayer, instale os mesmos arquivos no servidor e nos clientes. Em singleplayer, basta a instância local. Os arquivos de fontes e testes não são mods para instalar.
 3. Entre em um mundo. Abra com **B**, `/quickbuy` ou `/shop`. Troque a tecla em Opções → Controles → Donut Quick Buy. A conta inicial tem $25.000.
 4. Role sobre a coluna esquerda para navegar pelas categorias e sobre a lista para navegar pelos itens. Busque pelo nome ou ID. Passe sobre o ícone para ver encantamentos e conteúdo do kit. Clique na estrela para salvar um favorito.
 5. Selecione a linha, ajuste a quantidade com − ou + (Shift: 10 por vez) ou escolha 64. Confira o total. Compras a partir de $10.000 pedem um segundo clique em até três segundos. A compra falha sem desconto se faltar saldo ou espaço para qualquer parte do lote. A venda aparece apenas para itens aceitos e exige o mesmo item sem NBT extra.
@@ -43,7 +43,7 @@ Contas por UUID em `<mundo>/data/quickbuy.dat`, compartilhadas pelas dimensões 
 
 As picaretas Rápida, Muito rápida e Extrema trabalham no plano da face atingida. Há variantes de Fortuna e Toque Suave. A quebra dos vizinhos passa pelo gerenciador do servidor; blocos com entidade de bloco, sem ferramenta adequada, protegidos ou inquebráveis são ignorados. Durabilidade segue a regra vanilla por bloco, incluindo Inquebrável. O modo instantâneo é opcional. Para retirar uma fornalha ou um baú, use uma ferramenta comum: a picareta 3×3 protege também o inventário sob a mira.
 
-A **Bedrock Breaker** custa $50.000.000. Em sobrevivência, mantenha o ataque pressionado e a mira na Bedrock a até 4,5 blocos. Soltar, mudar de alvo, trocar a ferramenta ou perder as condições cancela o progresso. Por padrão, 700 ticks de servidor correspondem a 35 segundos a 20 TPS. O tempo real aumenta se o servidor estiver lento. O drop nasce junto ao jogador para evitar perda no vazio. O bloco pode ser colocado, guardado e vendido. No fundo do mundo, fique sobre um apoio fora da área que vai desaparecer.
+A **Bedrock Breaker** custa $50.000.000. Em sobrevivência, mantenha o ataque pressionado e a mira na Bedrock a até 4,5 blocos. Soltar, mudar de alvo, trocar a ferramenta ou perder as condições cancela o progresso. A Bedrock Breaker quebra apenas um bloco por vez. Por padrão, 100 ticks de servidor correspondem a 5 segundos a 20 TPS. O tempo real aumenta se o servidor estiver lento. O drop nasce junto ao jogador para evitar perda no vazio. O bloco pode ser colocado, guardado e vendido. No fundo do mundo, fique sobre um apoio fora da área que vai desaparecer.
 
 ## Configuração
 
@@ -56,7 +56,7 @@ O servidor cria `config/quickbuy.json` no primeiro mundo. O exemplo está em `co
 - `enchantments`: mapa oferta → encantamentos. Exemplo: `"supreme": {"minecraft:sharpness": 9, "minecraft:looting": 5}`. Zero remove o encantamento. `maxEnchant` limita os presets e a aplicação direta. As três eficiências de mineração têm controle próprio em `efficiency`.
 - `xpPoint`, `tenLevels`, `mobs`, `mobLimitPerMinute`, `challengeKills`, `challengeReward`: taxas, recompensas por ID e limite por jogador. Mobs sem entrada usam a vida máxima como base. Mortes causadas pelo jogador geram a recompensa. `eventMultiplier` multiplica a base entre `eventStartHour` e `eventEndHour` UTC, fim exclusivo. Horas iguais significam o dia todo. O desafio padrão paga a cada 50 abates elegíveis.
 - `robberyChance`, `theftPercent`, `theftCap`, `cooldownSeconds`, `victimProtectionSeconds`, `penalty`: chance percentual, fração máxima do saldo, teto, espera, proteção da vítima e multa. O roubo comum transfere dinheiro. O Grande Roubo gera o prêmio `heistReward` após custo `preparation` e espera `preparationSeconds`. Se `heistTeamSize` for maior que 1, reúna a mesma equipe do placar num raio de 16 blocos, incluindo o líder. O iniciador recebe o prêmio ou paga a multa.
-- `bedrockSeconds`, `bedrockDrop`, `bedrockArea`, `durability`, `effects`, `operatorsOnly`, `prices.breaker`: tempo por bloco, drop, área independente, usos de Bedrock (0 = ilimitado), efeitos, exigência de operador e preço. A área 3×3 processa até nove blocos em paralelo.
+- `bedrockSeconds`, `bedrockDrop`, `durability`, `effects`, `operatorsOnly`, `prices.breaker`: tempo por bloco, drop, usos de Bedrock (0 = ilimitado), efeitos, exigência de operador e preço. `bedrockArea` de versões antigas é ignorado. Arquivos de configuração existentes mantêm o valor anterior de `bedrockSeconds`; para usar 5 segundos, ajuste-o para `5` e recarregue.
 
 ## GitHub Actions
 

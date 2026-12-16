@@ -43,7 +43,6 @@ public final class ServerScenarios implements FabricGameTest {
     var b = player(ctx, "Second", center);
     config.bedrockSeconds = 1;
     config.durability = 1;
-    config.bedrockArea = false;
     config.effects = false;
     for (int tick = 1; tick <= 100; tick++) {
       int n = tick;
@@ -189,6 +188,22 @@ public final class ServerScenarios implements FabricGameTest {
   @GameTest(structureName = EMPTY_STRUCTURE)
   public void settings(TestContext ctx) {
     var settings = new dev.quickbuy.config.Settings();
+    check(settings.bedrockSeconds == 5, "default bedrock duration five seconds");
+    var breaker = item("breaker");
+    var rapid = item("extreme");
+    check(
+        dev.quickbuy.mining.Bedrock.isBreaker(breaker)
+            && dev.quickbuy.mining.Mining.tier(breaker) == 0
+            && !dev.quickbuy.mining.Bedrock.isBreaker(rapid)
+            && dev.quickbuy.mining.Mining.tier(rapid) == 3,
+        "bedrock and rapid 3x3 tools have separate capabilities");
+    var previous =
+        dev.quickbuy.config.Settings.JSON.fromJson(
+            "{\"bedrockArea\":true,\"bedrockSeconds\":5}", dev.quickbuy.config.Settings.class);
+    check(
+        previous.bedrockSeconds == 5
+            && !dev.quickbuy.config.Settings.JSON.toJson(previous).contains("bedrockArea"),
+        "legacy area setting ignored");
     settings.instant = true;
     settings.prices.put("minecraft:bedrock", 800L);
     settings.bedrockSell = 999;

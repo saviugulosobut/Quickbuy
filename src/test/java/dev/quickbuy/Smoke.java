@@ -55,7 +55,7 @@ public final class Smoke implements ClientModInitializer {
             Scenarios.economy(p);
             Scenarios.mining(p);
             Scenarios.fortune(p);
-            center = Scenarios.prepare(p, -64, false);
+            center = Scenarios.prepare(p, -64);
             elapsed = 0;
             stage = 5;
           }
@@ -67,7 +67,7 @@ public final class Smoke implements ClientModInitializer {
                 check(
                     dev.quickbuy.mining.Mining.plane(center, Direction.Axis.Y).stream()
                         .allMatch(pos -> w.getBlockState(pos).isOf(Blocks.BEDROCK)),
-                    "all nine present before 700 ticks");
+                    "all nine present before " + duration + " ticks");
               if (++elapsed > duration + 240)
                 throw new AssertionError("Client attack input did not reach server");
             } else if (stage == 5 && elapsed < duration) {
@@ -77,7 +77,7 @@ public final class Smoke implements ClientModInitializer {
               Bedrock.signal(p, true);
               elapsed++;
             } else {
-              int expected = stage == 5 ? 1 : 9;
+              int expected = 1;
               long broken =
                   dev.quickbuy.mining.Mining.plane(center, Direction.Axis.Y).stream()
                       .filter(w::isAir)
@@ -92,11 +92,11 @@ public final class Smoke implements ClientModInitializer {
               check(count == expected, "bedrock drops " + count);
               drops.forEach(e -> e.onPlayerCollision(p));
               if (stage == 5) {
-                center = Scenarios.prepare(p, 80, true);
+                center = Scenarios.prepare(p, 80);
                 elapsed = 0;
                 stage = 6;
               } else {
-                check(p.getInventory().count(Items.BEDROCK) == 10, "real bedrock pickup");
+                check(p.getInventory().count(Items.BEDROCK) == 2, "real bedrock pickup");
                 w.setBlockState(center.east(3), Blocks.CHEST.getDefaultState());
                 var chest =
                     (net.minecraft.block.entity.ChestBlockEntity) w.getBlockEntity(center.east(3));
@@ -121,7 +121,7 @@ public final class Smoke implements ClientModInitializer {
                     && chest.getStack(0).getCount() == 1,
                 "persistent chest bedrock");
             check(
-                p.getInventory().count(Items.BEDROCK) == 9 && Ledger.of(p).balance == balance,
+                p.getInventory().count(Items.BEDROCK) == 1 && Ledger.of(p).balance == balance,
                 "rejoin inventory and money");
             check(p.world.isAir(center), "saved bedrock removal");
             var boots = chest.getStack(1);
@@ -134,7 +134,7 @@ public final class Smoke implements ClientModInitializer {
                         == 10,
                 "combined protection persisted");
             check(
-                p.getMainHandStack().getOrCreateNbt().getInt("QuickUses") == 9,
+                p.getMainHandStack().getOrCreateNbt().getInt("QuickUses") == 1,
                 "breaker durability persisted");
             check(
                 Ledger.of(p).stars.contains("armor_pvp_0")
@@ -254,7 +254,7 @@ public final class Smoke implements ClientModInitializer {
       stage = 4;
     } else if (stage == 6) {
       c.options.attackKey.setPressed(true);
-      if (++heldTicks == 352)
+      if (++heldTicks == 50)
         ScreenshotRecorder.saveScreenshot(
             new File("."), "breaker.png", c.getFramebuffer(), System.out::println);
     } else if (stage == 7) {
@@ -283,18 +283,17 @@ public final class Smoke implements ClientModInitializer {
         case 16 -> c.currentScreen.mouseClicked(x + 150, y + height - 40, 0);
         case 17 -> {
           check(
-              c.player.getInventory().count(Items.BEDROCK) == 9,
+              c.player.getInventory().count(Items.BEDROCK) == 1,
               "first click only requests confirmation");
           ScreenshotRecorder.saveScreenshot(
               new File("."), "confirm.png", c.getFramebuffer(), System.out::println);
           c.currentScreen.mouseClicked(x + 150, y + height - 40, 0);
         }
         case 18 -> {
-          check(
-              c.player.getInventory().count(Items.BEDROCK) == 10, "search and confirmed purchase");
+          check(c.player.getInventory().count(Items.BEDROCK) == 2, "search and confirmed purchase");
           c.currentScreen.mouseClicked(x + width - 40, y + height - 40, 0);
         }
-        case 19 -> check(c.player.getInventory().count(Items.BEDROCK) == 9, "GUI resale");
+        case 19 -> check(c.player.getInventory().count(Items.BEDROCK) == 1, "GUI resale");
       }
       stage++;
       wait = 10;

@@ -306,7 +306,7 @@ final class Scenarios {
     items.forEach(ItemEntity::discard);
   }
 
-  static BlockPos prepare(ServerPlayerEntity p, int y, boolean area) {
+  static BlockPos prepare(ServerPlayerEntity p, int y) {
     var world = p.getWorld();
     BlockPos center = new BlockPos(p.getBlockX(), y, p.getBlockZ());
     for (BlockPos pos : Mining.plane(center, Direction.Axis.Y)) {
@@ -315,7 +315,6 @@ final class Scenarios {
     }
     world.setBlockState(center.up().north(), Blocks.STONE.getDefaultState());
     p.teleport(world, center.getX() + .5, y + 2, center.getZ() - .5, 0, 68);
-    config.bedrockArea = area;
     p.setStackInHand(Hand.MAIN_HAND, item("breaker"));
     check(
         ((net.minecraft.util.hit.BlockHitResult) p.raycast(4.5, 1, false))

@@ -17,9 +17,9 @@ public final class Settings {
   public int robberyChance = 30, cooldownSeconds = 1800, theftPercent = 15;
   public long theftCap = 1000000000, penalty = 500, heistReward = 1000000000, preparation = 50000;
   public int heistTeamSize = 1, victimProtectionSeconds = 120;
-  public int preparationSeconds = 300, maxEnchant = 10, bedrockSeconds = 35, durability = 100000;
+  public int preparationSeconds = 300, maxEnchant = 10, bedrockSeconds = 5, durability = 100000;
   public boolean robbery = true, heist = true, rewards = true, exchange = true, shop = true;
-  public boolean mining = true, instant = false, bedrock = true, bedrockArea = false;
+  public boolean mining = true, instant = false, bedrock = true;
   public boolean bedrockDrop = true, effects = true, operatorsOnly = false;
   public int[] efficiency = {10, 20, 40};
   public Map<String, Long> prices = new LinkedHashMap<>();

@@ -25,13 +25,8 @@ public final class Bedrock {
     center = hit.getBlockPos().toImmutable();
     world = p.getWorld();
     tool = p.getMainHandStack();
-    for (BlockPos pos :
-        config.bedrockArea
-            ? Mining.plane(center, hit.getSide().getAxis())
-            : Collections.singletonList(center)) {
-      if (world.getBlockState(pos).isOf(Blocks.BEDROCK) && Mining.allowed(p, pos))
-        progress.put(pos, 0);
-    }
+    if (world.getBlockState(center).isOf(Blocks.BEDROCK) && Mining.allowed(p, center))
+      progress.put(center, 0);
   }
 
   public static boolean isBreaker(ItemStack stack) {
@@ -157,7 +152,7 @@ public final class Bedrock {
                   + Math.max(0, (duration - n + 19) / 20)
                   + "s · "
                   + progress.size()
-                  + " blocos"),
+                  + " bloco"),
           true);
       if (config.effects && n % 40 == 0)
         world.playSound(null, center, SoundEvents.BLOCK_STONE_HIT, SoundCategory.BLOCKS, .5f, .6f);
