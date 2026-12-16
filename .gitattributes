@@ -1,0 +1,2 @@
+# Keep the Gradle wrapper usable in Windows checkouts.
+gradlew.bat text eol=crlf

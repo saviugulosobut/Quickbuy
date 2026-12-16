@@ -1,0 +1,127 @@
+{
+  "initial": 25000,
+  "defaultPrice": 100,
+  "confirmAt": 10000,
+  "bedrockSell": 2000,
+  "maxBatch": 64,
+  "xpPoint": 2,
+  "tenLevels": 300,
+  "mobLimitPerMinute": 25,
+  "challengeKills": 50,
+  "challengeReward": 1500,
+  "eventMultiplier": 1,
+  "eventStartHour": 0,
+  "eventEndHour": 0,
+  "robberyChance": 30,
+  "cooldownSeconds": 1800,
+  "theftPercent": 15,
+  "theftCap": 1000000000,
+  "penalty": 500,
+  "heistReward": 1000000000,
+  "preparation": 50000,
+  "heistTeamSize": 1,
+  "victimProtectionSeconds": 120,
+  "preparationSeconds": 300,
+  "maxEnchant": 10,
+  "bedrockSeconds": 35,
+  "durability": 100000,
+  "robbery": true,
+  "heist": true,
+  "rewards": true,
+  "exchange": true,
+  "shop": true,
+  "mining": true,
+  "instant": false,
+  "bedrock": true,
+  "bedrockArea": false,
+  "bedrockDrop": true,
+  "effects": true,
+  "operatorsOnly": false,
+  "efficiency": [
+    10,
+    20,
+    40
+  ],
+  "prices": {
+    "breaker": 50000000,
+    "minecraft:bedrock": 10000,
+    "minecraft:totem_of_undying": 1200,
+    "minecraft:diamond": 500,
+    "minecraft:netherite_ingot": 2500,
+    "minecraft:end_crystal": 350,
+    "minecraft:golden_apple": 250,
+    "minecraft:enchanted_golden_apple": 1800,
+    "minecraft:diamond_block": 4500,
+    "minecraft:diamond_ore": 700,
+    "minecraft:deepslate_diamond_ore": 700,
+    "minecraft:netherite_block": 22500,
+    "minecraft:ancient_debris": 600,
+    "minecraft:experience_bottle": 150
+  },
+  "sales": {
+    "minecraft:diamond": 100,
+    "minecraft:netherite_ingot": 450
+  },
+  "enchantments": {
+    "supreme": {
+      "minecraft:sharpness": 9,
+      "minecraft:looting": 5
+    }
+  },
+  "mobs": {
+    "minecraft:zombie": 35,
+    "minecraft:skeleton": 40,
+    "minecraft:spider": 30,
+    "minecraft:creeper": 60,
+    "minecraft:enderman": 100,
+    "minecraft:blaze": 120,
+    "minecraft:wither_skeleton": 180,
+    "minecraft:piglin": 65,
+    "minecraft:ghast": 200,
+    "minecraft:slime": 15,
+    "minecraft:endermite": 25,
+    "minecraft:guardian": 130,
+    "minecraft:ender_dragon": 50000,
+    "minecraft:wither": 25000,
+    "minecraft:elder_guardian": 2000,
+    "minecraft:ravager": 500
+  },
+  "categories": {},
+  "kits": {
+    "crystal": {
+      "obsidian": 16,
+      "end_crystal": 16,
+      "totem_of_undying": 2,
+      "golden_apple": 8,
+      "ender_pearl": 8,
+      "heal": 2
+    },
+    "anchor": {
+      "respawn_anchor": 8,
+      "glowstone": 16,
+      "totem_of_undying": 2,
+      "obsidian": 8,
+      "strength": 1,
+      "heal": 1
+    },
+    "full": {
+      "armor_pvp": 1,
+      "combat": 1,
+      "fast": 1,
+      "cooked_beef": 32,
+      "totem_of_undying": 2,
+      "end_crystal": 8,
+      "obsidian": 8,
+      "ender_pearl": 8
+    },
+    "survival": {
+      "water_bucket": 1,
+      "golden_apple": 4,
+      "cooked_beef": 16,
+      "totem_of_undying": 1,
+      "fire": 1,
+      "shield": 1
+    }
+  },
+  "disabled": []
+}

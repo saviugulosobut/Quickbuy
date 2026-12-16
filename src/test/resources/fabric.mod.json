@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1, "id": "quickbuy_smoke", "version": "1.0.0",
+  "entrypoints": {
+    "client": ["dev.quickbuy.Smoke"],
+    "fabric-gametest": ["dev.quickbuy.ServerScenarios"]
+  }
+}

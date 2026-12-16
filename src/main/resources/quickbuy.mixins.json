@@ -1,0 +1,4 @@
+{
+  "required": true, "package": "dev.quickbuy.events", "compatibilityLevel": "JAVA_17",
+  "mixins": ["MobDeath", "BlockSpeed"], "injectors": {"defaultRequire": 1}
+}

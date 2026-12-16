@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1, "id": "quickbuy", "version": "1.2.0+1.18.2",
+  "name": "Donut Quick Buy Ultimate", "environment": "*",
+  "icon": "assets/quickbuy/icon.png",
+  "description": "Loja por categorias, economia por mundo, equipamentos especiais e mineração 3×3.",
+  "entrypoints": {
+    "main": ["dev.quickbuy.quickbuy.QuickBuy"],
+    "client": ["dev.quickbuy.gui.ClientShop"]
+  },
+  "mixins": ["quickbuy.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.10", "fabric-api": ">=0.76.0", "minecraft": "1.18.2", "java": ">=17"}
+}

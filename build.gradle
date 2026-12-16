@@ -1,0 +1,71 @@
+plugins {
+    id 'fabric-loom' version '1.8.13'
+}
+version = '1.2.0+1.18.2'
+group = 'dev.quickbuy'
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.18.2'
+    mappings 'net.fabricmc:yarn:1.18.2+build.4:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.76.0+1.18.2'
+}
+java { withSourcesJar() }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+// Opt-in integrated test mod. Its entrypoint and fixtures never enter the production JAR.
+if (project.hasProperty('smoke')) {
+    loom.runs.client.runDir = "build/smoke-client"
+    tasks.named('runClient') {
+        dependsOn testClasses
+        classpath += sourceSets.test.output
+        jvmArgs '-Xmx1700m', '-XX:ActiveProcessorCount=4'
+        systemProperty 'quickbuy.launch', file('.gradle/loom-cache/launch.cfg').absolutePath
+        workingDir = layout.buildDirectory.dir('smoke-client').get().asFile
+        doFirst {
+            workingDir.mkdirs()
+            new File(workingDir, 'options.txt').text = '''version:2975
+renderDistance:3
+simulationDistance:5
+maxFps:30
+enableVsync:false
+guiScale:2
+lang:pt_br
+pauseOnLostFocus:false
+tutorialStep:none
+'''
+        }
+        systemProperty 'quickbuy.pair', project.hasProperty('pair')
+        systemProperty 'quickbuy.visual', project.hasProperty('visual')
+        args '--username', 'QuickBuyTester', '--width', '1080', '--height', '720'
+    }
+}
+
+if (project.hasProperty('gameTest')) {
+    loom.runs.server.runDir = "build/smoke-server"
+    tasks.named('runServer') {
+        dependsOn testClasses
+        classpath += sourceSets.test.output
+        workingDir = layout.buildDirectory.dir('smoke-server').get().asFile
+        doFirst { workingDir.mkdirs() }
+        systemProperty 'fabric-api.gametest', 'true'
+        systemProperty 'fabric-api.gametest.report-file', file('build/gametest.xml').absolutePath
+        jvmArgs '-Xmx1800m', '-XX:ActiveProcessorCount=4'
+    }
+}
+
+// Separate artifact for running the same GameTests against a remapped release in a test server.
+def fixtures = tasks.register('fixtureJar', Jar) {
+    from sourceSets.test.output
+    archiveClassifier = 'test-dev'
+    destinationDirectory = layout.buildDirectory.dir('test-mod')
+}
+tasks.register('remapFixtures', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn fixtures
+    inputFile = fixtures.flatMap { it.archiveFile }
+    archiveClassifier = 'test'
+    destinationDirectory = layout.buildDirectory.dir('test-mod')
+}
